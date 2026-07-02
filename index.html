@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hari Priya | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for Mass Dark Theme Look */
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent-glow: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Header Layout */
+        header {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--accent-glow);
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Buttons with Interactive Glow Effect */
+        nav {
+            margin-top: 15px;
+        }
+
+        nav button {
+            padding: 10px 22px;
+            margin: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover, nav button.active {
+            background: var(--accent-glow);
+            color: #000;
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Wrapper Content Area */
+        #content {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography Config */
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 50%;
+            height: 4px;
+            background: var(--accent-glow);
+            border-radius: 2px;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        /* Home Page Profile Avatar Frame */
+        .profile-container {
+            margin-top: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-pic {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            background-image: var(--accent-glow);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            padding: 5px;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+        }
+
+        /* Technical Skill Tags Grid Layout */
+        ul {
+            list-style: none;
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        ul li {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 3px solid #00f2fe;
+            font-weight: 600;
+        }
+
+        /* Cards Interface Components */
+        .project {
+            background: rgba(255, 255, 255, 0.03);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .project:hover {
+            transform: scale(1.02);
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .project h3 {
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        /* Modernized Contact Form Structure */
+        form input, form textarea {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        form input:focus, form textarea:focus {
+            border-color: #00f2fe;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        form button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: var(--accent-glow);
+            color: #000;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Mass Neon Social Icons Wrapper */
+        .social-icons {
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: var(--text-main);
+            font-size: 1.6rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-glow);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+            transform: scale(1.15) translateY(-3px);
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>HARI PRIYA</h1>
+    <nav>
+        <button onclick="loadHome()" id="btn-home" class="active">Home</button>
+        <button onclick="loadAbout()" id="btn-about">About</button>
+        <button onclick="loadProjects()" id="btn-projects">Projects</button>
+        <button onclick="loadContact()" id="btn-contact">Contact</button>
+    </nav>
+</header>
+
+<div id="content"></div>
+
+<script>
+    // Handles Navigation Buttons Dynamic Visual Switches
+    function setActiveButton(id) {
+        const buttons = document.querySelectorAll('nav button');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    // HOME ARCHITECTURE PAGE
+    function loadHome() {
+        setActiveButton('btn-home');
+        document.getElementById("content").innerHTML = `
+            <h2>Welcome</h2>
+            <p>Hello! I'm <strong>Hari Priya</strong>.</p>
+            <p>I am a passionate technology enthusiast currently pursuing my education at <strong>PSV College of Engineering and Technology</strong>.</p>
+            <p>I love exploring modern web development and building intuitive, visually stunning user interfaces.</p>
+            <div class="profile-container">
+                <img src="Your-pic.jpeg" alt="Hari Priya Profile" class="profile-pic">
+            </div>
+        `;
+    }
+
+    // ABOUT ARCHITECTURE PAGE
+    function loadAbout() {
+        setActiveButton('btn-about');
+        document.getElementById("content").innerHTML = `
+            <h2>About Me</h2>
+            <p>I am an Information Technology student at <strong>PSV College of Engineering and Technology</strong>. I am dedicated to learning full-stack development methodologies and mastering engineering principles.</p>
+            <p style="margin-top: 20px; color: #fff; font-weight: 600;">My Skillset:</p>
+            <ul>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>React</li>
+                <li>Python</li>
+            </ul>
+        `;
+    }
+
+    // PROJECTS ARCHITECTURE PAGE
+    function loadProjects() {
+        setActiveButton('btn-projects');
+        document.getElementById("content").innerHTML = `
+            <h2>Projects</h2>
+            
+            <div class="project">
+                <h3>Personal Portfolio Website</h3>
+                <p>A highly responsive single-page portfolio built using HTML, modern CSS variables, and dynamic vanilla JavaScript configurations.</p>
+            </div>
+
+            <div class="project" style="opacity: 0.7;">
+                <h3>Advanced Weather App</h3>
+                <p>An application to fetch real-time climatic data metrics via third-party secure APIs.</p>
+                <span class="status-badge">Coming Soon</span>
+            </div>
+
+            <div class="project" style="opacity: 0.7;">
+                <h3>Student Management System</h3>
+                <p>A robust CRUD architecture system tailored for educational database administration.</p>
+                <span class="status-badge">Coming Soon</span>
+            </div>
+        `;
+    }
+
+    // CONTACT ARCHITECTURE PAGE WITH INSTALLED NETWORKS
+    function loadContact() {
+        setActiveButton('btn-contact');
+        document.getElementById("content").innerHTML = `
+            <h2>Contact Me</h2>
+            <p>Feel free to reach out for collaborations or inquiries directly at:</p>
+            <p><a href="mailto:haripriyaharipriya700@gmail.com" style="color: #00f2fe; text-decoration: none; font-weight: 600;"><i class="fa-solid fa-envelope"></i> haripriyaharipriya700@gmail.com</a></p>
+            
+            <div class="social-icons">
+                <a href="https://github.com" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+            
+            <form onsubmit="event.preventDefault(); alert('Message feature Coming Soon!');">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        `;
+    }
+
+    // Page trigger setup
+    window.onload = loadHome;
+</script>
+
+</body>
+</html>
